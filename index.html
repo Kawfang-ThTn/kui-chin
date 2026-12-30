@@ -102,6 +102,12 @@ a{color:var(--link)}.soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap
 .tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.tones button{display:block;text-align:left;padding:14px;font-weight:400}.tones svg{width:100%;height:84px;display:block}.tones b{font-size:28px}@media(max-width:760px){.tones{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .snd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
 .grp{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 20px}.grp summary{cursor:pointer;padding:16px 0;display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between}.grp summary b{font-size:18px}.grp summary span{color:var(--soft)}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.eps{display:grid;gap:12px}.ep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:14px 20px;color:var(--ink);text-decoration:none}.ep:hover{background:#f7f3ec}.ep.now{border-color:var(--coral)}.ep b{display:block}.ep small{font-size:14.500px;color:var(--soft)}.ep em{font-style:normal;font-weight:600;color:var(--ok)}.ep.now em{color:var(--deep)}.ep .cast{gap:0;min-width:92px;justify-content:flex-start}.ep .cast svg{width:46px;height:46px;margin-right:-12px;border:2px solid #fff;border-radius:50%}
+.cast{display:flex;justify-content:center;gap:26px}.cast>div{text-align:center;font-size:14.500px;font-weight:600}.cast>div svg{width:92px;height:92px;display:block;margin:0 auto 4px;border-radius:50%;transition:box-shadow .15s,transform .15s}.cast .talk svg{box-shadow:0 0 0 5px var(--coral);transform:scale(1.07)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 16px;margin-bottom:20px}.stage .cast{margin-bottom:20px}.stage .go{min-width:150px;min-height:54px;font-size:18px}
+.dl{transition:box-shadow .15s;scroll-margin:90px}.dl small{color:var(--soft)}.dl.talk{box-shadow:0 0 0 3px var(--coral)}
+@media(max-width:560px){.ep{grid-template-columns:auto minmax(0,1fr);padding:14px}.ep em{grid-column:2}.ep em:empty{display:none}.cast{gap:14px}.cast>div svg{width:76px;height:76px}.steps a{font-size:14px}}
 .fsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.fsets button{display:block;text-align:left;padding:14px 16px;min-height:78px}.fsets b{display:block}.fsets small{font-weight:400;font-size:14px;color:var(--soft)}.fsets [aria-pressed=true]{border-color:var(--coral);background:var(--tint)}
 select{font:16px/1.4 Anuphan,'Noto Sans Thai',Thonburi,'Leelawadee UI',sans-serif;min-height:48px;width:100%;max-width:440px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .fwrap{perspective:1200px;overflow:visible}.fc,.fc:hover,.fc:active{display:block;width:min(100%,440px);height:min(48vh,400px);min-height:270px;margin:6px auto 0;padding:0;border:0;background:none;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .19s}.fc.drag{transition:none}.fc.out{opacity:.4;transition:transform .19s,opacity .19s}
@@ -1363,7 +1369,50 @@ const THAI={
 "zhège": "เจ้อ เกอ",
 "Wǒ yào shuǐ.": "หว่อ ย่าว ฉุ่ย",
 "Wǒ bú yào.": "หว่อ ปู๋ ย่าว",
-"Zhège hǎo.": "เจ้อ เกอ ห่าว"
+"Zhège hǎo.": "เจ้อ เกอ ห่าว",
+"Huānyíng guānglín! Nín zài zhǎo shénme?": "ฮวาน อิ๋ง กวาง หลิน หนิน ไจ้ จ่าว เฉิน เมอ",
+"Nín kàn yíxià, zhè shì yì zhěng tào de.": "หนิน ค่าน อี๋ เซี่ย เจ้อ ชื่อ อี้ เจิ่ง ท่าว เตอ",
+"Lǐmiàn yǒu shénme?": "หลี่ เมี่ยน โหย่ว เฉิน เมอ",
+"Yǒu xiāng, làzhú hé jīnzhǐ.": "โหย่ว เซียง ล่า จู๋ เหอ จิน จื่อ",
+"Yìbǎi jiǔshíjiǔ Tàizhū.": "อี้ ไป๋ จิ่ว ฉือ จิ่ว ไท่ จู",
+"Hǎo, wǒ yào liǎng tào.": "ห่าว หว่อ ย่าว เหลี่ยง ท่าว",
+"Lǎobǎn, liǎng tào néng piányi yìdiǎnr ma?": "หลาว ป่าน เหลี่ยง ท่าว เหนิง เผียน อี อี้ เตี่ยนร์ มา",
+"Liǎng tào sānbǎi bāshí Tàizhū.": "เหลี่ยง ท่าว ซาน ไป่ ปา ฉือ ไท่ จู",
+"Tài guì le! Sānbǎi wǔ, xíng ma?": "ไท่ กุ้ย เลอ ซาน ไป๋ อู่ สิง มา",
+"Bù hǎoyìsi, bù xíng. Zhè shì zuìdījià le.": "ปู้ ห่าว อี้ ซือ ปู้ สิง เจ้อ ชื่อ จุ้ย ตี เจี้ย เลอ",
+"Nà sòng wǒ hóng làzhú ba.": "น่า ซ่ง หว่อ หง ล่า จู๋ ปา",
+"Hǎo, sòng nín yí duì hóng làzhú.": "ห่าว ซ่ง หนิน อี๋ ตุ้ย หง ล่า จู๋",
+"Xièxie lǎobǎn! Kěyǐ yòng Zhīfùbǎo ma?": "เซี่ย เซีย หลาว ป่าน เขอ อี่ ย่ง จือ ฟู่ ป่าว มา",
+"Nǐ hǎo, yǒu biānpào ma?": "หนี ห่าว โหย่ว เปียน พ่าว มา",
+"Duǎn de. Wǒ xiǎng dài huí Zhōngguó.": "ตว่าน เตอ หวอ เสี่ยง ไต้ หุย จง กั๋ว",
+"Bù hǎoyìsi, biānpào bù néng dài shàng fēijī.": "ปู้ ห่าว อี้ ซือ เปียน พ่าว ปู้ เหนิง ไต้ ช่าง เฟย จี",
+"Á? Zěnme bàn?": "อ๋า เจิ่น เมอ ป้าน",
+"Mǎi hóng dēnglong ba, dēnglong kěyǐ dài.": "ไหม่ หง เติง ลง ปา เติง ลง เขอ อี่ ไต้",
+"Hǎo! Wǒ yào liǎng ge xiǎo de.": "ห่าว หว่อ ย่าว เหลี่ยง เกอ เสี่ยว เตอ",
+"Lǎobǎn, wǒ zuótiān mǎi de fēngshàn huài le.": "หลาว ป่าน หว่อ จั๋ว เทียน ไหม่ เตอ เฟิง ช่าน ไฮว่ เลอ",
+"Duìbuqǐ! Wǒ kàn yíxià.": "ตุ้ย ปู ฉี่ หว่อ ค่าน อี๋ เซี่ย",
+"Tài màn le, méiyǒu fēng.": "ไท่ ม่าน เลอ เหมย โหย่ว เฟิง",
+"Méi wèntí, gěi nín huàn yí ge xīn de.": "เหมย เวิ่น ถี เก่ย หนิน ฮว่าน อี๋ เกอ ซิน เตอ",
+"Yǒu dà yìdiǎnr de ma?": "โหย่ว ต้า อี้ เตี่ยนร์ เตอ มา",
+"Yǒu, dà de guì wǔshí Tàizhū.": "โหย่ว ต้า เตอ กุ้ย อู่ ฉือ ไท่ จู",
+"Xíng, wǒ yào dà de.": "สิง หว่อ ย่าว ต้า เตอ",
+"Nǐ hǎo, qǐngwèn, yīyuàn zài nǎlǐ?": "หนี ห่าว ฉิ่ง เวิ่น อี เยวี่ยน ไจ้ หนา หลี่",
+"Nín zěnme le?": "หนิน เจิ่น เมอ เลอ",
+"Wǒ tóu téng, yǒudiǎnr lèi.": "หว่อ โถว เถิง โหยว เตี่ยนร์ เล่ย",
+"Nín xiān zuò yíxià, hē diǎnr shuǐ.": "หนิน เซียน จั้ว อี๋ เซี่ย เฮอ เตี๋ยนร์ ฉุ่ย",
+"Xièxie. Yīyuàn yuǎn ma?": "เซี่ย เซีย อี เยวี่ยน เหยวี่ยน มา",
+"Bù yuǎn. Yìzhí zǒu, ránhòu yòu zhuǎn.": "ปู้ เหยวี่ยน อี้ จื๋อ โจ่ว หราน โฮ่ว โย่ว จว่าน",
+"Tài rè le, wǒ bù xiǎng zǒu.": "ไท่ เร่อ เลอ หว่อ ปู้ เสียง โจ่ว",
+"Méi shì, wǒ bāng nín jiào chē.": "เหมย ชื่อ หว่อ ปาง หนิน เจี้ยว เชอ",
+"Lǎobǎn, Chūnjié kuàilè!": "หลาว ป่าน ชุน เจี๋ย ไคว่ เล่อ",
+"Chūnjié kuàilè! Qǐng jìn, qǐng zuò!": "ชุน เจี๋ย ไคว่ เล่อ ฉิ่ง จิ้น ฉิ่ง จั้ว",
+"Nǐ jīntiān jǐ diǎn xiàbān?": "หนี่ จิน เทียน จี๋ เตี่ยน เซี่ย ปาน",
+"Liù diǎn. Zěnme le?": "ลิ่ว เตี่ยน เจิ่น เมอ เลอ",
+"Wǒmen xiǎng qǐng nǐ chī fàn.": "หว่อ เมิน เสียง ฉิง หนี่ ชือ ฟ่าน",
+"Chī Tàiguó cài, xíng ma?": "ชือ ไท่ กั๋ว ไช่ สิง มา",
+"Tài hǎo le! Zài nǎr jiàn?": "ไท่ ห่าว เลอ ไจ้ หน่าร์ เจี้ยน",
+"Liù diǎn bàn, zài fàndiàn ménkǒu jiàn.": "ลิ่ว เตี่ยน ป้าน ไจ้ ฟ่าน เตี้ยน เหมิน โข่ว เจี้ยน",
+"Méi wèntí, wǎnshang jiàn!": "เหมย เวิ่น ถี หว่าน ชาง เจี้ยน"
 };
 // คำ HSK 1 (รวบรวมจากรายการสาธารณะ ไม่ใช่เอกสารทางการ), ตัวอักษรฝึกเขียน, ตัวเต็ม
 const HSK=[["爱", "ài", "รัก"],
@@ -1764,10 +1813,79 @@ const CHARS=[["你", "nǐ", "คุณ", "亻", "คน", ["亻", "尔"]],
 ["和", "hé", "และ/กับ", "口", "ปาก", ["禾", "口"]],
 ["起", "qǐ", "ลุกขึ้น", "走", "เดิน", ["走", "己"]],
 ["说", "shuō", "พูด", "讠", "คำพูด", ["讠", "兑"]]];
-const TC={"没": "沒", "见": "見", "让": "讓", "绿": "綠", "盘": "盤", "离": "離", "决": "決", "现": "現", "爷": "爺", "远": "遠", "边": "邊", "裤": "褲", "黄": "黃", "书": "書", "机": "機", "鱼": "魚", "词": "詞", "话": "話", "学": "學", "笔": "筆", "这": "這", "戏": "戲", "欢": "歡", "换": "換", "张": "張", "听": "聽", "装": "裝", "认": "認", "绍": "紹", "蓝": "藍", "吗": "嗎", "长": "長", "帮": "幫", "骑": "騎", "炉": "爐", "问": "問", "动": "動", "烟": "煙", "乐": "樂", "烧": "燒", "谁": "誰", "价": "價", "鸟": "鳥", "么": "麼", "于": "於", "须": "須", "适": "適", "蜡": "蠟", "产": "產", "据": "據", "矿": "礦", "历": "歷", "种": "種", "着": "著", "钱": "錢", "讲": "講", "随": "隨", "猫": "貓", "经": "經", "节": "節", "该": "該", "习": "習", "满": "滿", "锻": "鍛", "静": "靜", "极": "極", "进": "進", "联": "聯", "飞": "飛", "几": "幾", "台": "臺", "总": "總", "备": "備", "带": "帶", "临": "臨", "卫": "衛", "笼": "籠", "宝": "寶", "丢": "丟", "汉": "漢", "码": "碼", "爱": "愛", "练": "練", "纸": "紙", "扫": "掃", "国": "國", "邻": "鄰", "两": "兩", "变": "變", "开": "開", "风": "風", "调": "調", "后": "後", "发": "發", "热": "熱", "识": "識", "头": "頭", "网": "網", "结": "結", "干": "乾", "还": "還", "业": "業", "来": "來", "数": "數", "写": "寫", "择": "擇", "难": "難", "货": "貨", "铢": "銖", "诉": "訴", "订": "訂", "请": "請", "凉": "涼", "卖": "賣", "宾": "賓", "语": "語", "闻": "聞", "给": "給", "贵": "貴", "终": "終", "试": "試", "读": "讀", "谢": "謝", "务": "務", "药": "藥", "图": "圖", "当": "當", "觉": "覺", "红": "紅", "转": "轉", "妈": "媽", "复": "復", "颜": "顏", "轻": "輕", "画": "畫", "说": "說", "较": "較", "马": "馬", "门": "門", "气": "氣", "预": "預", "师": "師", "记": "記", "饮": "飲", "区": "區", "愿": "願", "饱": "飽", "篮": "籃", "礼": "禮", "脸": "臉", "线": "線", "钟": "鍾", "游": "遊", "骂": "罵", "苹": "蘋", "树": "樹", "会": "會", "旧": "舊", "无": "無", "绩": "績", "铅": "鉛", "声": "聲", "视": "視", "简": "簡", "万": "萬", "险": "險", "脑": "腦", "对": "對", "虽": "雖", "检": "檢", "单": "單", "环": "環", "猪": "豬", "过": "過", "车": "車", "错": "錯", "财": "財", "处": "處", "坚": "堅", "实": "實", "关": "關", "馆": "館", "为": "為", "铁": "鐵", "里": "裡", "报": "報", "儿": "兒", "辆": "輛", "议": "議", "岁": "歲", "个": "個", "炼": "煉", "时": "時", "运": "運", "响": "響", "衬": "襯", "条": "條", "阳": "陽", "伞": "傘", "担": "擔", "场": "場", "准": "準", "迟": "遲", "员": "員", "号": "號", "脏": "髒", "惯": "慣", "脚": "腳", "医": "醫", "质": "質", "兴": "興", "队": "隊", "题": "題", "买": "買", "参": "參", "灯": "燈", "银": "銀", "饿": "餓", "园": "園", "楼": "樓", "间": "間", "办": "辦", "顾": "顧", "体": "體", "鲜": "鮮", "刚": "剛", "别": "別", "饺": "餃", "双": "雙", "养": "養", "页": "頁", "护": "護", "尝": "嘗", "净": "淨", "阴": "陰", "饭": "飯", "赛": "賽", "从": "從", "点": "點", "块": "塊", "应": "應", "层": "層", "级": "級", "东": "東", "们": "們", "费": "費", "课": "課", "电": "電", "样": "樣", "邮": "郵", "聪": "聰", "选": "選", "鸡": "雞", "坏": "壞", "烛": "燭"},TW={"老板，有鞭炮吗？": "老闆，有鞭炮嗎？", "牛肉面 28元": "牛肉麵 28元", "我有一个弟弟和一只猫。": "我有一個弟弟和一隻貓。", "分钟": "分鐘", "面包": "麵包", "你是老板吗？": "你是老闆嗎？", "没关系": "沒關係", "老板，我想在这里放鞭炮。": "老闆，我想在這裡放鞭炮。", "老板！你好！": "老闆！你好！", "不远，走五分钟。": "不遠，走五分鐘。", "牛肉面": "牛肉麵", "禁止吸烟": "禁止吸菸", "我晚到十分钟。": "我晚到十分鐘。", "老板！": "老闆！", "没关系，我很好。": "沒關係，我很好。", "面条儿": "麵條兒", "老板": "老闆"};
+const TC={"条": "條", "几": "幾", "结": "結", "鱼": "魚", "铢": "銖", "药": "藥", "码": "碼", "蜡": "蠟", "台": "臺", "闻": "聞", "为": "為", "对": "對", "还": "還", "试": "試", "调": "調", "阳": "陽", "黄": "黃", "辆": "輛", "区": "區", "风": "風", "妈": "媽", "鸡": "雞", "视": "視", "戏": "戲", "绍": "紹", "东": "東", "须": "須", "线": "線", "卫": "衛", "块": "塊", "饱": "飽", "险": "險", "尝": "嘗", "认": "認", "绩": "績", "钟": "鍾", "节": "節", "轻": "輕", "点": "點", "么": "麼", "长": "長", "画": "畫", "骑": "騎", "临": "臨", "爷": "爺", "办": "辦", "机": "機", "变": "變", "阴": "陰", "脏": "髒", "这": "這", "护": "護", "处": "處", "单": "單", "矿": "礦", "关": "關", "质": "質", "聪": "聰", "绿": "綠", "进": "進", "馆": "館", "产": "產", "裤": "褲", "骂": "罵", "间": "間", "财": "財", "门": "門", "预": "預", "飞": "飛", "参": "參", "讲": "講", "诉": "訴", "坏": "壞", "错": "錯", "经": "經", "队": "隊", "来": "來", "复": "復", "货": "貨", "谁": "誰", "苹": "蘋", "干": "乾", "声": "聲", "篮": "籃", "题": "題", "蓝": "藍", "锻": "鍛", "马": "馬", "记": "記", "环": "環", "医": "醫", "发": "發", "难": "難", "没": "沒", "刚": "剛", "个": "個", "费": "費", "脑": "腦", "开": "開", "着": "著", "满": "滿", "备": "備", "选": "選", "带": "帶", "响": "響", "识": "識", "转": "轉", "笼": "籠", "较": "較", "问": "問", "鲜": "鮮", "网": "網", "纸": "紙", "书": "書", "坚": "堅", "买": "買", "饮": "飲", "语": "語", "号": "號", "净": "淨", "运": "運", "检": "檢", "后": "後", "换": "換", "准": "準", "别": "別", "惯": "慣", "无": "無", "邻": "鄰", "习": "習", "旧": "舊", "听": "聽", "贵": "貴", "务": "務", "话": "話", "页": "頁", "脚": "腳", "装": "裝", "盘": "盤", "炼": "煉", "宾": "賓", "烧": "燒", "于": "於", "车": "車", "师": "師", "乐": "樂", "过": "過", "头": "頭", "历": "歷", "顾": "顧", "脸": "臉", "极": "極", "请": "請", "图": "圖", "远": "遠", "游": "遊", "邮": "郵", "择": "擇", "读": "讀", "给": "給", "伞": "傘", "园": "園", "树": "樹", "衬": "襯", "种": "種", "楼": "樓", "从": "從", "烛": "燭", "联": "聯", "员": "員", "离": "離", "级": "級", "据": "據", "现": "現", "订": "訂", "写": "寫", "议": "議", "欢": "歡", "双": "雙", "帮": "幫", "灯": "燈", "儿": "兒", "卖": "賣", "终": "終", "简": "簡", "场": "場", "热": "熱", "丢": "丟", "价": "價", "宝": "寶", "两": "兩", "业": "業", "们": "們", "层": "層", "铅": "鉛", "动": "動", "决": "決", "养": "養", "饭": "飯", "礼": "禮", "时": "時", "学": "學", "边": "邊", "颜": "顏", "铁": "鐵", "爱": "愛", "笔": "筆", "国": "國", "银": "銀", "饿": "餓", "觉": "覺", "样": "樣", "见": "見", "练": "練", "烟": "煙", "气": "氣", "猫": "貓", "电": "電", "担": "擔", "课": "課", "兴": "興", "应": "應", "猪": "豬", "扫": "掃", "当": "當", "说": "說", "总": "總", "让": "讓", "会": "會", "吗": "嗎", "饺": "餃", "报": "報", "实": "實", "迟": "遲", "万": "萬", "钱": "錢", "赛": "賽", "谢": "謝", "愿": "願", "体": "體", "鸟": "鳥", "凉": "涼", "适": "適", "随": "隨", "该": "該", "词": "詞", "里": "裡", "汉": "漢", "炉": "爐", "张": "張", "数": "數", "静": "靜", "岁": "歲", "红": "紅", "虽": "雖"},TW={"禁止吸烟": "禁止吸菸", "老板，有鞭炮吗？": "老闆，有鞭炮嗎？", "老板！": "老闆！", "我晚到十分钟。": "我晚到十分鐘。", "面条儿": "麵條兒", "牛肉面": "牛肉麵", "谢谢老板！可以用支付宝吗？": "謝謝老闆！可以用支付寶嗎？", "没关系，我很好。": "沒關係，我很好。", "分钟": "分鐘", "老板！你好！": "老闆！你好！", "老板，我昨天买的风扇坏了。": "老闆，我昨天買的風扇壞了。", "我有一个弟弟和一只猫。": "我有一個弟弟和一隻貓。", "没关系": "沒關係", "你是老板吗？": "你是老闆嗎？", "面包": "麵包", "不远，走五分钟。": "不遠，走五分鐘。", "老板，我想在这里放鞭炮。": "老闆，我想在這裡放鞭炮。", "老板": "老闆", "牛肉面 28元": "牛肉麵 28元", "老板，春节快乐！": "老闆，春節快樂！", "老板，两套能便宜一点儿吗？": "老闆，兩套能便宜一點兒嗎？"};
 // คลิปจากช่อง Chinese Zero to Hero (เพลย์ลิสต์ Introduction To Chinese) เชื่อมด้วยรหัสคลิป ไม่ได้คัดลอกเนื้อหา
 const PLAYLIST='PLLjttboWd2562rsy0mDf2L2na58rncgNC';
 const VIDS=[['-ukkPi4JXQ4','แนะนำคอร์ส','7:36',''],['_lynn2o5pf0','ทักทายและแนะนำตัว','13:16','greet'],['pu4pmE3kQ-c','ลาก่อน','9:08','greet'],['54hgVEdLkY8','เรียกคนและขานรับ','9:13','call'],['8QzXuM0HzUI','ขอบคุณ','9:53','greet'],['Mg0WglUG0D8','ขอโทษ','16:17','call'],['LIjL3h40o9I','ชวนทำและห้ามทำ','14:25','do'],['E2Qu4J1HFaA','ไปกันเถอะ และการเปรียบเทียบ','11:38','do,more'],['ldaaRYlT-6Q','ตกลง และบอกว่าเอาอะไร','9:03','food,yesno'],['_0pNl-xRNGI','อยากทำ และไม่ได้','14:11','wish,more'],['MzvJtuu2jmk','มี…ไหม','15:48','yesno,shop'],['XchFLrkgQxY','ถามและตอบ','17:16','yesno'],['iZzzkpjfjFM','ทำแล้วด้วย 了','9:59','done']];
+// ละครเสียง: l = บท [ใคร, จีน, พินอิน, ไทย], g = คำถามภาพรวม, q = รายละเอียด [คำถาม, ตัวเลือก (ข้อแรกถูก), บรรทัดที่มีคำตอบ]
+const CAST={boss:'เถ้าแก่ (คุณ)',wang:'คุณหวัง',li:'เสี่ยวหลี่',zhang:'ป้าจาง'};
+const DRAMA=[
+{id:'d1',n:'ลูกค้าคนแรก',s:'คุณหวังเดินเข้าร้านตอนเช้า',tip:'ฟังคำว่า 拜神 (bàishén) ไหว้เจ้า และ 套 (tào) ชุด',
+l:[['boss','欢迎光临！您在找什么？','Huānyíng guānglín! Nín zài zhǎo shénme?','ยินดีต้อนรับ กำลังหาอะไรอยู่'],
+['wang','你好，我想买拜神用的东西。','Nǐ hǎo, wǒ xiǎng mǎi bàishén yòng de dōngxi.','สวัสดี อยากซื้อของสำหรับไหว้เจ้า'],
+['boss','您看一下，这是一整套的。','Nín kàn yíxià, zhè shì yì zhěng tào de.','ลองดูหน่อย อันนี้เป็นชุดครบ'],
+['wang','里面有什么？','Lǐmiàn yǒu shénme?','ข้างในมีอะไร'],
+['boss','有香、蜡烛和金纸。','Yǒu xiāng, làzhú hé jīnzhǐ.','มีธูป เทียน และกระดาษทอง'],
+['wang','多少钱？','Duōshao qián?','ราคาเท่าไร'],
+['boss','一百九十九泰铢。','Yìbǎi jiǔshíjiǔ Tàizhū.','หนึ่งร้อยเก้าสิบเก้าบาท'],
+['wang','好，我要两套。','Hǎo, wǒ yào liǎng tào.','ได้ เอาสองชุด']],
+g:['คุณหวังมาหาอะไร',['ของไหว้เจ้า','ของใช้ในบ้าน','ของกิน']],
+q:[['ในชุดมีอะไรบ้าง',['ธูป เทียน กระดาษทอง','ธูป โคม ประทัด','เทียน ดอกไม้ ผลไม้'],4],['ชุดละกี่บาท',['199','190','99'],6],['เขาเอากี่ชุด',['2','1','3'],7]]},
+{id:'d2',n:'ลดหน่อยได้ไหม',s:'คุณหวังเริ่มต่อราคา',tip:'คนจีนพูด 三百五 (sānbǎi wǔ) แปลว่า 350 ไม่ใช่ 305',
+l:[['wang','老板，两套能便宜一点儿吗？','Lǎobǎn, liǎng tào néng piányi yìdiǎnr ma?','เถ้าแก่ สองชุดลดหน่อยได้ไหม'],
+['boss','两套三百八十泰铢。','Liǎng tào sānbǎi bāshí Tàizhū.','สองชุดสามร้อยแปดสิบบาท'],
+['wang','太贵了！三百五，行吗？','Tài guì le! Sānbǎi wǔ, xíng ma?','แพงไป สามร้อยห้าสิบได้ไหม'],
+['boss','不好意思，不行。这是最低价了。','Bù hǎoyìsi, bù xíng. Zhè shì zuìdījià le.','ขอโทษนะ ไม่ได้ นี่ราคาต่ำสุดแล้ว'],
+['wang','那送我红蜡烛吧。','Nà sòng wǒ hóng làzhú ba.','งั้นแถมเทียนแดงให้หน่อย'],
+['boss','好，送您一对红蜡烛。','Hǎo, sòng nín yí duì hóng làzhú.','ได้ แถมเทียนแดงให้หนึ่งคู่'],
+['wang','谢谢老板！可以用支付宝吗？','Xièxie lǎobǎn! Kěyǐ yòng Zhīfùbǎo ma?','ขอบคุณเถ้าแก่ ใช้อาลีเพย์ได้ไหม'],
+['boss','可以，请扫这里。','Kěyǐ, qǐng sǎo zhèlǐ.','ได้ สแกนตรงนี้']],
+g:['สุดท้ายตกลงกันอย่างไร',['ไม่ลดเพิ่ม แต่แถมของให้','ลดตามที่ลูกค้าขอ','ลูกค้าไม่ซื้อ']],
+q:[['เถ้าแก่บอกราคาสองชุดเท่าไร',['380','350','308'],1],['แถมอะไร',['เทียนแดงหนึ่งคู่','ธูปหนึ่งห่อ','ซองแดงหนึ่งแพ็ก'],5],['ลูกค้าจ่ายด้วยอะไร',['อาลีเพย์','เงินสด','วีแชต'],6]]},
+{id:'d3',n:'ของฝากที่เอากลับไม่ได้',s:'เสี่ยวหลี่เป็นนักท่องเที่ยว อยากได้ของฝาก',tip:'ฟังคำว่า 飞机 (fēijī) เครื่องบิน และ 灯笼 (dēnglong) โคม',
+l:[['li','你好，有鞭炮吗？','Nǐ hǎo, yǒu biānpào ma?','สวัสดี มีประทัดไหม'],
+['boss','有。您要长的还是短的？','Yǒu. Nín yào cháng de háishi duǎn de?','มี เอาสายยาวหรือสายสั้น'],
+['li','短的。我想带回中国。','Duǎn de. Wǒ xiǎng dài huí Zhōngguó.','สายสั้น ฉันอยากเอากลับจีน'],
+['boss','不好意思，鞭炮不能带上飞机。','Bù hǎoyìsi, biānpào bù néng dài shàng fēijī.','ขอโทษนะ ประทัดเอาขึ้นเครื่องบินไม่ได้'],
+['li','啊？怎么办？','Á? Zěnme bàn?','อ้าว ทำยังไงดี'],
+['boss','买红灯笼吧，灯笼可以带。','Mǎi hóng dēnglong ba, dēnglong kěyǐ dài.','ซื้อโคมแดงสิ โคมเอาไปได้'],
+['li','好！我要两个小的。','Hǎo! Wǒ yào liǎng ge xiǎo de.','ได้เลย เอาอันเล็กสองอัน']],
+g:['สุดท้ายเสี่ยวหลี่ซื้ออะไร',['โคมแดง','ประทัด','ซองแดง']],
+q:[['ทำไมไม่ซื้อประทัด',['เอาขึ้นเครื่องบินไม่ได้','แพงเกินไป','ของหมด'],3],['ตอนแรกอยากได้ประทัดแบบไหน',['สายสั้น','สายยาว','ทั้งสองแบบ'],2],['เธอซื้อแบบไหน',['เล็ก 2 อัน','ใหญ่ 2 อัน','เล็ก 1 อัน'],6]]},
+{id:'d4',n:'พัดลมมีปัญหา',s:'คุณหวังกลับมาที่ร้านพร้อมกล่องใบหนึ่ง',tip:'坏了 (huài le) เสียแล้ว และ 换 (huàn) เปลี่ยน',
+l:[['wang','老板，我昨天买的风扇坏了。','Lǎobǎn, wǒ zuótiān mǎi de fēngshàn huài le.','เถ้าแก่ พัดลมที่ซื้อเมื่อวานเสีย'],
+['boss','对不起！我看一下。','Duìbuqǐ! Wǒ kàn yíxià.','ขอโทษด้วย ขอดูหน่อย'],
+['wang','太慢了，没有风。','Tài màn le, méiyǒu fēng.','หมุนช้าไป ไม่มีลม'],
+['boss','没问题，给您换一个新的。','Méi wèntí, gěi nín huàn yí ge xīn de.','ไม่มีปัญหา เปลี่ยนตัวใหม่ให้'],
+['wang','有大一点儿的吗？','Yǒu dà yìdiǎnr de ma?','มีใหญ่กว่านี้ไหม'],
+['boss','有，大的贵五十泰铢。','Yǒu, dà de guì wǔshí Tàizhū.','มี ตัวใหญ่แพงกว่าห้าสิบบาท'],
+['wang','行，我要大的。','Xíng, wǒ yào dà de.','ได้ เอาตัวใหญ่']],
+g:['คุณหวังกลับมาทำไม',['พัดลมเสีย','ซื้อเทียนเพิ่ม','ลืมของไว้']],
+q:[['เขาซื้อไปเมื่อไร',['เมื่อวาน','วันนี้','สัปดาห์ที่แล้ว'],0],['ตัวใหญ่แพงกว่ากี่บาท',['50','15','500'],5],['สุดท้ายเขาเอาตัวไหน',['ตัวใหญ่','ตัวเล็ก','ขอเงินคืน'],6]]},
+{id:'d5',n:'ป้าจางไม่สบาย',s:'บ่ายวันที่อากาศร้อนมาก ป้าจางเดินเข้ามาถามทาง',tip:'头疼 (tóu téng) ปวดหัว และ 右转 (yòu zhuǎn) เลี้ยวขวา',
+l:[['zhang','你好，请问，医院在哪里？','Nǐ hǎo, qǐngwèn, yīyuàn zài nǎlǐ?','สวัสดี ขอถามหน่อย โรงพยาบาลอยู่ที่ไหน'],
+['boss','您怎么了？','Nín zěnme le?','เป็นอะไรไป'],
+['zhang','我头疼，有点儿累。','Wǒ tóu téng, yǒudiǎnr lèi.','ฉันปวดหัว เหนื่อยนิดหน่อย'],
+['boss','您先坐一下，喝点儿水。','Nín xiān zuò yíxià, hē diǎnr shuǐ.','นั่งก่อน ดื่มน้ำหน่อย'],
+['zhang','谢谢。医院远吗？','Xièxie. Yīyuàn yuǎn ma?','ขอบคุณ โรงพยาบาลไกลไหม'],
+['boss','不远。一直走，然后右转。','Bù yuǎn. Yìzhí zǒu, ránhòu yòu zhuǎn.','ไม่ไกล ตรงไปแล้วเลี้ยวขวา'],
+['zhang','太热了，我不想走。','Tài rè le, wǒ bù xiǎng zǒu.','ร้อนเกินไป ฉันไม่อยากเดิน'],
+['boss','没事，我帮您叫车。','Méi shì, wǒ bāng nín jiào chē.','ไม่เป็นไร ฉันช่วยเรียกรถให้']],
+g:['ป้าจางอยากไปไหน',['โรงพยาบาล','โรงแรม','สถานีรถไฟใต้ดิน']],
+q:[['ป้าจางเป็นอะไร',['ปวดหัว','ปวดท้อง','มีไข้'],2],['ทางไปคือทางไหน',['ตรงไปแล้วเลี้ยวขวา','ตรงไปแล้วเลี้ยวซ้าย','เลี้ยวขวาอย่างเดียว'],5],['สุดท้ายจะไปอย่างไร',['นั่งรถ','เดินไป','ไม่ไปแล้ว'],7]]},
+{id:'d6',n:'มื้อเย็นวันตรุษจีน',s:'คุณหวังกับเสี่ยวหลี่แวะมาพร้อมกัน',tip:'下班 (xiàbān) เลิกงาน และ 半 (bàn) ครึ่งชั่วโมง',
+l:[['li','老板，春节快乐！','Lǎobǎn, Chūnjié kuàilè!','เถ้าแก่ สุขสันต์วันตรุษจีน'],
+['boss','春节快乐！请进，请坐！','Chūnjié kuàilè! Qǐng jìn, qǐng zuò!','สุขสันต์วันตรุษจีน เชิญเข้ามา เชิญนั่ง'],
+['wang','你今天几点下班？','Nǐ jīntiān jǐ diǎn xiàbān?','วันนี้เลิกงานกี่โมง'],
+['boss','六点。怎么了？','Liù diǎn. Zěnme le?','หกโมง มีอะไรเหรอ'],
+['wang','我们想请你吃饭。','Wǒmen xiǎng qǐng nǐ chī fàn.','พวกเราอยากเลี้ยงข้าวคุณ'],
+['li','吃泰国菜，行吗？','Chī Tàiguó cài, xíng ma?','กินอาหารไทยได้ไหม'],
+['boss','太好了！在哪儿见？','Tài hǎo le! Zài nǎr jiàn?','ดีเลย เจอกันที่ไหน'],
+['li','六点半，在饭店门口见。','Liù diǎn bàn, zài fàndiàn ménkǒu jiàn.','หกโมงครึ่ง เจอกันหน้าร้านอาหาร'],
+['boss','没问题，晚上见！','Méi wèntí, wǎnshang jiàn!','ไม่มีปัญหา เจอกันตอนเย็น']],
+g:['สองคนมาชวนทำอะไร',['ไปกินข้าว','ไปจุดประทัด','ไปไหว้เจ้า']],
+q:[['เถ้าแก่เลิกงานกี่โมง',['6:00','6:30','7:00'],3],['นัดกันกี่โมง',['6:30','6:00','8:30'],7],['กินอาหารอะไร',['อาหารไทย','อาหารจีน','บะหมี่'],5]]}
+];
 </script>
 <script>const STROKES=[
 {"c":"你","strokes":["M 272 567 Q 306 613 342 669 Q 370 718 395 743 Q 405 753 400 769 Q 396 782 365 808 Q 337 827 316 828 Q 297 827 305 802 Q 318 769 306 741 Q 267 647 207 560 Q 150 476 72 385 Q 60 375 58 367 Q 54 355 70 358 Q 82 359 109 384 Q 155 421 213 493 Q 226 509 241 527 L 272 567 Z","M 241 527 Q 262 506 258 375 Q 258 374 258 370 Q 254 253 221 135 Q 215 114 224 80 Q 236 44 248 32 Q 267 16 279 44 Q 294 86 294 134 Q 303 420 314 485 Q 321 515 295 543 Q 289 549 272 567 C 251 589 227 553 241 527 Z","M 521 560 Q 561 621 602 708 Q 620 751 638 773 Q 645 786 639 799 Q 633 811 602 830 Q 572 846 554 843 Q 535 839 546 817 Q 561 795 552 757 Q 513 619 407 448 Q 398 436 397 430 Q 394 418 409 423 Q 439 432 503 532 L 521 560 Z","M 503 532 Q 527 510 555 520 Q 795 608 782 549 Q 783 543 743 468 Q 736 458 741 453 Q 745 447 756 459 Q 852 532 894 549 Q 904 552 905 561 Q 906 574 876 592 Q 852 605 828 621 Q 800 637 783 630 Q 686 590 521 560 C 492 555 479 550 503 532 Z","M 568 72 Q 531 81 494 91 Q 482 94 483 86 Q 484 79 494 71 Q 569 7 596 -33 Q 611 -49 626 -36 Q 659 -3 661 82 Q 655 149 655 345 Q 656 382 667 407 Q 676 426 659 439 Q 634 461 604 470 Q 585 477 577 469 Q 571 462 582 447 Q 619 384 603 127 Q 597 82 589 74 Q 582 67 568 72 Z","M 444 320 Q 419 262 385 208 Q 364 180 381 144 Q 388 128 409 139 Q 460 181 468 264 Q 472 295 467 319 Q 463 328 456 328 Q 449 327 444 320 Z","M 738 307 Q 789 249 847 168 Q 860 146 876 139 Q 885 138 893 146 Q 908 159 900 204 Q 891 264 743 338 Q 734 345 731 332 Q 728 319 738 307 Z"],"medians":[[[317,812],[342,786],[353,759],[303,663],[249,577],[181,485],[93,386],[68,367]],[[273,558],[274,525],[285,495],[284,441],[273,243],[256,123],[260,41]],[[556,828],[574,817],[595,783],[584,746],[539,640],[481,531],[428,453],[406,431]],[[513,532],[704,585],[796,597],[813,585],[827,563],[798,519],[746,460]],[[586,463],[615,438],[632,412],[627,73],[616,41],[604,30],[558,47],[490,85]],[[455,316],[437,243],[397,151]],[[742,326],[812,265],[856,216],[871,190],[878,154]]],"radStrokes":[0,1]},
@@ -1942,7 +2060,7 @@ const HM=new Map(HSK.map(h=>[h[0],h]));
 const DAY=864e5,GAP=[0,1,3,7,14,30];
 const today=()=>new Date().setHours(0,0,0,0);
 const addCard=k=>{if(!S.srs[k])S.srs[k]={b:0,d:new Date(today()).setDate(new Date().getDate()+1),t:Date.now()}};
-const card=k=>{const[a,b]=k.split('/'),z=ZERO.find(x=>x.id===a);if(z){const x=z.c[b];return x&&[x[1],x[2],x[3]]}if(a==='h')return HM.get(b);if(a==='my'){const m=S.mine.find(x=>x.zh===b&&!x.del);return m&&[m.zh,m.py,m.th]}const l=LESSONS.find(l=>l.id===a);return b[0]==='v'?l?.v?.[b.slice(1)]:l?.p[b]};
+const card=k=>{const[a,b]=k.split('/'),z=ZERO.find(x=>x.id===a);if(z){const x=z.c[b];return x&&[x[1],x[2],x[3]]}const dr=DRAMA.find(x=>x.id===a);if(dr){const x=dr.l[b];return x&&[x[1],x[2],x[3]]}if(a==='h')return HM.get(b);if(a==='my'){const m=S.mine.find(x=>x.zh===b&&!x.del);return m&&[m.zh,m.py,m.th]}const l=LESSONS.find(l=>l.id===a);return b[0]==='v'?l?.v?.[b.slice(1)]:l?.p[b]};
 const due=()=>Object.keys(S.srs).filter(k=>S.srs[k].d<=today()&&card(k));
 
 /* ---------- เสียงอ่าน ---------- */
@@ -1950,11 +2068,16 @@ let tts=null,vo=null;const synth=window.speechSynthesis;
 const pick=()=>{const v=[...(synth?.getVoices()||[])].sort((a,b)=>b.localService-a.localService).filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang));const lo=v.filter(x=>x.localService),c=lo.length?lo:v;vo=c.find(x=>/natural|premium|enhanced|tingting|google/i.test(x.name))||c[0]||null;vstat()};
 const vstat=()=>{$('#vstat').textContent=vo?'เสียงอ่าน: '+vo.name+(vo.localService?' (ใช้แบบออฟไลน์ได้)':' (ต้องต่อเน็ต ติดตั้งเสียงภาษาจีนในเครื่องเพื่อใช้ออฟไลน์)'):tts?'เสียงอ่าน: เสียงของ Claude':'ยังไม่พบเสียงอ่านภาษาจีนในเบราว์เซอร์นี้ ลองเปิดด้วย Chrome หรือ Edge หรือเพิ่มเสียงภาษาจีนในการตั้งค่าเครื่อง'};
 use('tts').then(t=>{tts=t;vstat()});if(synth){pick();synth.addEventListener?.('voiceschanged',pick)}else vstat();
-function say(t,slow){return new Promise(async ok=>{
-  if(vo){if(synth.speaking||synth.pending)synth.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=vo;u.lang=vo.lang;u.rate=slow?.7:.93;
+// เลือกเสียงให้ตัวละคร: ใช้เสียงชายหญิงคนละเสียงถ้าเครื่องมี ไม่มีก็ปรับโทนสูงต่ำ
+const MALE=/kangkang|yunxi|yunyang|yunjian|yunye|li-?mu|male(?!.*fe)|男/i,FEM=/huihui|yaoyao|xiaoxiao|xiaoyi|tingting|google|female|女/i;
+const CV={boss:['any',1],wang:['m',.72],li:['f',1.35],zhang:['f',.95]};
+function voiceOf(who){const all=(synth?.getVoices()||[]).filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang)),loc=all.filter(v=>v.localService),vs=loc.length>1?loc:all,[g,p]=CV[who]||CV.boss,m=vs.filter(v=>MALE.test(v.name)&&!/female/i.test(v.name)),f=vs.filter(v=>!m.includes(v));
+  if(who==='wang'&&m.length)return[m[0],1];if(who==='li'&&f.length>1)return[f.find(v=>v!==vo)||f[0],1.1];if(who==='zhang'&&f.length>2)return[f.filter(v=>v!==vo)[1],.9];return[vo,p]}
+function say(t,slow,who){return new Promise(async ok=>{
+  if(vo){if(synth.speaking||synth.pending)synth.cancel();const u=new SpeechSynthesisUtterance(t);const[vv,pt]=who?voiceOf(who):[vo,1];u.voice=vv;u.lang=vv.lang;u.pitch=pt;u.rate=(slow?.7:.93)*(who==='zhang'?.92:1);
     // Safari บางครั้งไม่แจ้งว่าอ่านจบ จึงมีเวลาสำรองไว้
     const lim=setTimeout(ok,2500+t.length*(slow?700:450));u.onend=u.onerror=()=>{clearTimeout(lim);ok()};window._u=u;synth.speak(u);synth.resume();return}
-  if(tts){try{await tts.speak(t,{language:'zh-CN',rate:slow?.7:.95})}catch(e){if(e?.code==='rate_limited')toast('ใช้เสียงถี่เกินไป รอสักครู่แล้วลองใหม่')}return ok()}
+  if(tts){try{await tts.speak(t,{language:'zh-CN',rate:slow?.7:.95,...(who?{voice:{boss:'rounded',wang:'buttery',li:'airy',zhang:'glassy'}[who]}:{})})}catch(e){if(e?.code==='rate_limited')toast('ใช้เสียงถี่เกินไป รอสักครู่แล้วลองใหม่')}return ok()}
   toast('เบราว์เซอร์นี้ยังไม่มีเสียงภาษาจีน ดูวิธีแก้ในหน้าตั้งค่า');ok()})}
 // Safari ให้มีเสียงได้หลังผู้ใช้แตะ จึงปลุกเสียงไว้ตั้งแต่แตะแรก
 let woke=false;const wake=()=>{if(woke||!vo)return;woke=true;if(synth.speaking||synth.pending)return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang=vo.lang;synth.speak(u)};
@@ -2022,7 +2145,7 @@ async function record(btn){if(mr){mr.stop();return}
 
 /* ---------- หน้าต่างๆ ---------- */
 let V={},cur='',C={log:[],sc:0,wait:false,err:'',show:{}};
-const route=()=>{const h=location.hash.slice(1)||'start',[a,b]=h.split('-'),l=LESSONS.find(x=>x.id===a),z=ZERO.find(x=>x.id===a);return z?{a,z}:l?{a,l,s:STEPS.some(x=>x[0]===b)?b:'learn'}:{a:['videos','sounds','numbers','signs','flash','review','deck','hanzi','hsk','talk','data'].includes(a)?a:'start',b}};
+const route=()=>{const h=location.hash.slice(1)||'start',[a,b]=h.split('-'),l=LESSONS.find(x=>x.id===a),z=ZERO.find(x=>x.id===a);return z?{a,z}:l?{a,l,s:STEPS.some(x=>x[0]===b)?b:'learn'}:{a:['drama','videos','sounds','numbers','signs','flash','review','deck','hanzi','hsk','talk','data'].includes(a)?a:'start',b}};
 const SCENE=`<svg class="scene" viewBox="0 0 1000 380" role="group" aria-label="ถนนการค้า กดป้ายเพื่อฟังเสียง">
 <defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#1550b0"/><stop offset="1" stop-color="#6fa8ee"/></linearGradient><clipPath id="aw"><path d="M300 170h330l26 52H274z"/></clipPath></defs>
 <rect width="1000" height="380" fill="url(#sk)"/>
@@ -2072,11 +2195,42 @@ function start(){const nx=current(),a=plan(),i=a.findIndex(x=>!x.ok),fresh=!Obje
 <section class="card miss"><h2>${i<0?'ภารกิจวันนี้ครบแล้ว':'ภารกิจวันนี้'}</h2><ol>${a.map((x,q)=>`<li class="${x.ok?'ok':''}">${x.ok?'<div class="d">':`<a href="${x.h}">`}<span class="ck">${x.ok?'✓':q+1}</span><span><b>${x.t}</b><small>${x.d}</small></span>${x.ok?'<span></span></div>':`<em>${q===i?'ทำเลย':''}</em></a>`}</li>`).join('')}</ol></section>
 <aside class="side"><${n?'a href="#review"':'a href="#deck"'} class="btn duebtn ${n?'':'on'}"><span>รอทบทวนวันนี้</span><b>${n}</b><span>${n?'กดเพื่อเริ่มทบทวน':'ไม่มีค้าง เปิดดูคลังคำ'}</span></a>
 <section class="card codx"><h2>ตัวอักษรวันนี้</h2><div class="tian" id="cod" data-c="${cc[0]}"></div>${facts(cc)}<div class="row"><button data-a="codanim">ดูลำดับขีด</button>${spk(cc[0])}<a class="btn" href="#hanzi-${ci}">ฝึกเขียน</a></div></section>
-<section class="card"><h2>ฝึกเร็ว</h2><p class="soft">10 ข้อจากประโยคที่เคยเรียน</p><button class="go wide" data-a="quick">เริ่มฝึก</button></section></aside>
+<section class="card"><h2>ละครเสียง</h2>${(()=>{const e=DRAMA.find(x=>!S.done[x.id])||DRAMA[0],i=DRAMA.indexOf(e);return`<p class="soft">ตอนที่ ${i+1}: ${e.n}</p><a class="btn wide" href="#drama-${e.id}">ฝึกฟัง</a>`})()}</section><section class="card"><h2>ฝึกเร็ว</h2><p class="soft">10 ข้อจากประโยคที่เคยเรียน</p><button class="go wide" data-a="quick">เริ่มฝึก</button></section></aside>
 <section class="path"><div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">เส้นทางการเรียน</h2><b>${fin}/${ALL} บท</b></div><div class="chips">${GRP.map(g=>`<button data-a="jump" data-v="${g[0]}">${g[1]}</button>`).join('')}</div>
 ${GRP.map(g=>{const us=unitsOf(g[0]),f=us.filter(u=>u.ok).length;return`<div class="sec ${g[0]===cg?'on':''}" id="sec-${g[0]}"><div><h2>${g[1]}</h2><p>${g[2]}</p></div><b>${f}/${us.length}</b></div>${g[0]==='zero'&&f<us.length?`<p style="margin:8px 0 0"><button data-a="zskip">${S.done.zskip?'กลับมาเรียนหมวดนี้ตามลำดับ':'อ่านพินอินเป็นแล้ว ข้ามหมวดนี้'}</button></p>`:''}<ol class="road">${us.map(u=>node(u,k++,g)).join('')}</ol>`}).join('')}
-<div class="sec"><div><h2>ฝึกเสริม</h2><p>เปิดเล่นได้ทุกเมื่อ</p></div></div><div class="row" style="padding-top:14px"><a class="btn" href="#flash">แฟลชการ์ด</a><a class="btn" href="#sounds">แยกเสียงวรรณยุกต์</a><a class="btn" href="#numbers">ฟังราคาให้ทัน</a><a class="btn" href="#signs">อ่านป้ายจริง</a><a class="btn" href="#videos">คลิปครูสอน</a></div></section></div>`}
+<div class="sec"><div><h2>ฝึกเสริม</h2><p>เปิดเล่นได้ทุกเมื่อ</p></div></div><div class="row" style="padding-top:14px"><a class="btn" href="#drama">ละครเสียง</a><a class="btn" href="#flash">แฟลชการ์ด</a><a class="btn" href="#sounds">แยกเสียงวรรณยุกต์</a><a class="btn" href="#numbers">ฟังราคาให้ทัน</a><a class="btn" href="#signs">อ่านป้ายจริง</a><a class="btn" href="#videos">คลิปครูสอน</a></div></section></div>`}
 const signs=()=>`<div class="wrap page"><a href="#start">กลับไปเส้นทางการเรียน</a><h1 style="margin-top:8px">อ่านป้ายจริง</h1><p>กดป้ายในภาพเพื่อฟังเสียงและดูความหมาย</p><div class="street">${SCENE}<div class="said" id="said">ลองเดาก่อนกด</div></div></div>`;
+
+/* ---------- ละครเสียง ---------- */
+const FACE=(w,on)=>{const h={boss:'<path d="M18 40c-3-26 47-26 44 0-4-12-12-15-22-15s-18 3-22 15z" fill="#2b2622"/>',wang:'<path d="M17 38c0-24 46-24 46 0l-5-9c-10 2-22 2-34-3z" fill="#5b524a"/><path d="M24 43h12v8H24zM44 43h12v8H44zM36 46h8" fill="none" stroke="#2b2622" stroke-width="2"/>',li:'<path d="M14 62c-4-46 56-46 52 0-6-2-8-14-9-25-10 0-20-3-25-8-2 10-6 30-18 33z" fill="#7a3b22"/>',zhang:'<circle cx="40" cy="13" r="9" fill="#9b9289"/><path d="M17 41c-2-28 48-28 46 0-6-13-12-15-23-15s-17 3-23 15z" fill="#9b9289"/>'}[w],b={boss:'#E63946',wang:'#3b6ea5',li:'#f0a63a',zhang:'#7d5a9e'}[w];
+  return`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="${{boss:'#fdecee',wang:'#e2ecf7',li:'#fdf0d9',zhang:'#efe6f6'}[w]}"/><path d="M12 80c0-26 56-26 56 0z" fill="${b}"/>${w==='boss'?'<path d="M28 62h24v18H28z" fill="#fff"/>':''}<ellipse cx="40" cy="43" rx="19" ry="21" fill="#f6cfa8"/>${h}<circle cx="32" cy="46" r="2.300" fill="#2b2622"/><circle cx="48" cy="46" r="2.300" fill="#2b2622"/><path d="M35 54q5 4 10 0" stroke="#8e4a35" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`};
+let PL=0;const stopPl=()=>{PL++;synth?.cancel();tts?.stop?.();document.querySelectorAll('.talk').forEach(e=>e.classList.remove('talk'));const b=$('#dplay');if(b){b.dataset.on='';b.innerHTML=I.play+'<span>เล่น</span>'}};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+// เล่นบรรทัดที่เลือก: มีป้ายกำกับ PL กันเสียงซ้อนเมื่อหยุดหรือเปลี่ยนหน้า
+async function playLines(e,ix,o={}){if(!vo&&!tts)return toast('เบราว์เซอร์นี้ยังไม่มีเสียงภาษาจีน ดูวิธีแก้ในหน้าตั้งค่า');stopPl();const t=PL,b=$('#dplay');if(b&&!o.one){b.dataset.on='1';b.innerHTML='<span>หยุด</span>'}
+  for(const i of ix){if(t!==PL)return;const x=e.l[i];document.querySelectorAll('.talk').forEach(n=>n.classList.remove('talk'));document.querySelectorAll(`[data-who="${x[0]}"],[data-ln="${i}"]`).forEach(n=>n.classList.add('talk'));if(o.follow)$(`[data-ln="${i}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+    await say(x[1],V.slow,x[0]);if(t!==PL)return;
+    if(o.shadow){const ms=1400+[...x[1]].length*(V.slow?430:330),el=$('#shad');if(el){el.innerHTML=`<b>ตาคุณพูดตาม</b><div class="bar"><i style="width:100%;transition:width ${ms}ms linear"></i></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const q=el.querySelector('i');if(q)q.style.width='0'}))}await nap(ms);if(t!==PL)return;if(el)el.innerHTML='ฟัง'}
+    else await nap(420)}
+  if(t===PL){stopPl();o.fin?.()}}
+const DST=['ฟังรวดเดียว','จับรายละเอียด','ดูบท','พูดตาม'];
+function drama(){const r=route(),e=DRAMA.find(x=>x.id===r.b);
+  if(!e){const nx=DRAMA.find(x=>!S.done[x.id]);return`<div class="wrap page"><a href="#start">กลับไปเส้นทางการเรียน</a><h1 style="margin-top:8px">ละครเสียง</h1><p>เรื่องต่อเนื่องในร้านของคุณ ฟังแบบไม่มีซับก่อน แล้วค่อยเปิดบท ฟังรอบแรกจับได้สองสามคำก็ถือว่าดีแล้ว</p><div class="eps">${DRAMA.map((x,i)=>`<a class="ep ${x===nx?'now':''}" href="#drama-${x.id}"><span class="cast">${[...new Set(x.l.map(y=>y[0]))].map(w=>FACE(w)).join('')}</span><span><b>ตอนที่ ${i+1}: ${x.n}</b><small>${x.s} · ${x.l.length} ประโยค</small></span><em>${S.done[x.id]?'✓ จบแล้ว':x===nx?'ฟังตอนนี้':''}</em></a>`).join('')}</div><p class="nt" style="margin-top:18px">ควรผ่านหมวด “เริ่มจากศูนย์” และ “พื้นฐาน” มาก่อน แยกเสียงตัวละครได้ชัดแค่ไหนขึ้นกับเสียงจีนที่เครื่องมี เนื้อเรื่องและราคาเป็นเรื่องสมมติ</p><p><a class="btn" href="#videos">คลิปครูสอนที่มีฉากละครจริง</a></p></div>`}
+  const n=DRAMA.indexOf(e),st=V.st??=0,who=[...new Set(e.l.map(x=>x[0]))],nx=DRAMA[n+1];
+  const steps=`<nav class="steps four" aria-label="ขั้นตอน">${DST.map((x,i)=>`<a href="#drama-${e.id}" data-a="dst" data-v="${i}" ${i===st?'aria-current="step"':''} class="${i<st||S.done[e.id]?'ok':''}"><i>${i<st||S.done[e.id]&&i!==st?'✓':i+1}</i>${x}</a>`).join('')}</nav>`;
+  const stage=`<div class="stage"><div class="cast">${who.map(w=>`<div data-who="${w}">${FACE(w)}<span>${CAST[w]}</span></div>`).join('')}</div><div class="row" style="justify-content:center"><button class="go" id="dplay" data-a="dplay">${I.play}<span>เล่น</span></button><button data-a="dslow" aria-pressed="${!!V.slow}" class="${V.slow?'pri':''}">${IC.slow.replace('<svg','<svg width="30" height="21"')}0.75x</button></div></div>`;
+  const Q=(q,k)=>{const a=V['a'+k],sh=V['s'+k]??=shuf([0,1,2]);return`<h3>${q[0]}</h3><div class="opts">${sh.map(j=>`<button data-a="dans" data-v="${k},${j}" ${a!=null?'disabled':''} class="${a==null?'':j===0?'y':j===a?'n':''}">${q[1][j]}</button>`).join('')}</div>${a!=null&&q[2]!=null?`<p style="margin-top:-6px"><button data-a="dline" data-v="${q[2]}">${I.play}ฟังตรงที่มีคำตอบ</button></p>`:''}`};
+  const nextB=(t,ok=true)=>`<button class="go wide" data-a="dst" data-v="${st+1}" ${ok?'':'disabled'}>${t}</button>`;
+  const body=[()=>stage+`<p class="nt" style="text-align:center;margin-inline:auto">คำช่วยฟัง: ${e.tip}</p>`+Q(e.g,'g')+(V.ag!=null?nextB('ไปจับรายละเอียด'):''),
+   ()=>stage+e.q.map((q,i)=>Q(q,i)).join('')+(e.q.every((_,i)=>V['a'+i]!=null)?`<p class="good">ถูก ${e.q.filter((_,i)=>V['a'+i]===0).length} จาก ${e.q.length} ข้อ</p>`+nextB('เปิดบทดู'):'<p class="soft">ตอบครบแล้วจึงเปิดบท ฟังซ้ำได้ไม่จำกัด</p>'),
+   ()=>stage+`<div class="row" style="margin-bottom:14px"><button data-a="dth">${V.th?'ซ่อนคำแปล':'แสดงคำแปลทั้งหมด'}</button></div>${e.l.map((x,i)=>`<div class="turn dl ${x[0]==='boss'?'me':''}" data-ln="${i}"><small>${CAST[x[0]]}</small><p class="zh" lang="zh">${x[1]}</p><p class="py">${x[2]}</p>${V.th||V.t1===i?`<p>${x[3]}</p>`:''}<div class="row"><button data-a="dline" data-v="${i}">${I.play}ฟัง</button>${V.th?'':`<button data-a="dt1" data-v="${i}">แปล</button>`}</div></div>`).join('')}${nextB('ไปพูดตาม')}`,
+   ()=>`<p>เลือกวิธีฝึก แล้วกดเริ่ม</p><div class="row" style="margin-bottom:16px"><button data-a="dmode" data-v="shadow" class="${V.md!=='role'?'pri':''}" aria-pressed="${V.md!=='role'}">พูดตามทุกประโยค</button><button data-a="dmode" data-v="role" class="${V.md==='role'?'pri':''}" aria-pressed="${V.md==='role'}">เล่นเป็นเถ้าแก่</button></div>`+(V.md==='role'?role(e):stage+`<div class="card" id="shad" style="text-align:center;font-size:18px" role="status">กดเล่น ฟังหนึ่งประโยค แล้วพูดตามในช่วงที่แถบวิ่ง</div>${e.l.map((x,i)=>`<div class="turn dl ${x[0]==='boss'?'me':''}" data-ln="${i}"><p class="zh" lang="zh">${x[1]}</p><p class="py">${x[2]}</p></div>`).join('')}`)+
+     `<div class="card" style="margin-top:18px"><h2>${S.done[e.id]?'จบตอนนี้แล้ว':'พูดครบแล้วหรือยัง'}</h2><div class="row">${S.done[e.id]?`<a class="btn go" href="#drama${nx?'-'+nx.id:''}">${nx?'ตอนต่อไป: '+nx.n:'กลับไปหน้าละครเสียง'}</a>`:'<button class="go" data-a="dfin">จบตอนนี้</button>'}<button data-a="dkeep" ${e.l.every((_,i)=>S.srs[e.id+'/'+i])?'disabled':''}>${e.l.every((_,i)=>S.srs[e.id+'/'+i])?'อยู่ในคลังแล้ว':'เก็บประโยคเข้าคลังทบทวน'}</button></div></div>`][st]();
+  return`<div class="wrap page"><a href="#drama">ละครเสียงทุกตอน</a><h1 style="margin-top:8px">ตอนที่ ${n+1}: ${e.n}</h1><p>${e.s}</p>${steps}${body}</div>`}
+// สวมบท: ตัวละครอื่นพูดเอง ถึงบทเถ้าแก่ให้ผู้เรียนพูด
+function role(e){V.ri??=0;return`<div class="cast" style="margin-bottom:10px">${[...new Set(e.l.map(x=>x[0]))].map(w=>`<div data-who="${w}">${FACE(w)}<span>${CAST[w]}</span></div>`).join('')}</div>${e.l.slice(0,V.ri+1).map((x,i)=>{const now=i===V.ri,me=x[0]==='boss';return now&&me?`<div class="card"><p>ตาคุณพูดว่า</p><h2>${x[3]}</h2>${V.rh?`<p class="zh" lang="zh">${x[1]}</p><p class="py">${x[2]}</p>`:''}<div class="row"><button class="go" data-a="rnext">พูดแล้ว ไปต่อ</button><button data-a="rhint">${V.rh?'ซ่อนคำใบ้':'ดูคำใบ้'}</button>${V.rh?`<button data-a="dline" data-v="${i}">${I.play}ฟังต้นแบบ</button>`:''}</div></div>`:`<div class="turn dl ${me?'me':''}" data-ln="${i}"><p class="zh" lang="zh">${x[1]}</p><p class="py">${x[2]}</p>${now?`<div class="row"><button data-a="dline" data-v="${i}">${I.play}ฟังอีกครั้ง</button><button class="go" data-a="rnext">ถัดไป</button></div>`:''}</div>`}).join('')}${V.ri>=e.l.length?'<p class="good">จบบทแล้ว <button data-a="ragain" style="margin-left:8px">เล่นอีกรอบ</button></p>':''}`}
+const epi=()=>DRAMA.find(x=>x.id===route().b);
+function rstep(){render();const e=epi(),x=e.l[V.ri];$('#main .dl:last-of-type,#main .card')?.scrollIntoView({block:'nearest'});if(x&&x[0]!=='boss')playLines(e,[V.ri],{one:1})}
 
 /* ---------- คลิปประกอบ ---------- */
 // ฝังคลิปได้เมื่อเปิดผ่านเว็บของผู้ใช้เอง ที่อื่นเปิดเป็นลิงก์ YouTube
@@ -2295,14 +2449,20 @@ async function pad(){const el=$('#pad');if(!el)return;hw=null;const c0=route().l
 function quiz(blind){if(!hw)return;const m=$('#wmsg');m.textContent=blind?'เขียนจากความจำ ถ้าพลาดสามครั้งจะบอกขีดให้':'ลากทีละขีดตามเส้นจาง';blind?hw.hideOutline():hw.showOutline();hw.hideCharacter();hw.quiz({showHintAfterMisses:blind?3:1,onComplete:s=>{const c=$('#pad')?.dataset.c;if(c&&!S.wr?.[c]){(S.wr??={})[c]=1;save();document.querySelector(`.cgrid [aria-pressed=true]`)?.classList.add('on')}m.textContent=s.totalMistakes?`เขียนครบแล้ว พลาด ${s.totalMistakes} ครั้ง`:'เขียนถูกทุกขีด'}})}
 
 /* ---------- แสดงผลและเหตุการณ์ ---------- */
-function render(){const r=route();main.innerHTML=r.z?zero(r.z):r.l?lesson(r):({start,flash,videos,signs,sounds,numbers,review,deck,hanzi,hsk,talk,data})[r.a]();
-  deco();bar();const tab=r.l||r.z||['videos','sounds','numbers','signs'].includes(r.a)?'start':r.a==='review'||r.a==='flash'?'deck':r.a,nd=due().length;$('footer').hidden=r.a!=='data';$('#due').textContent=nd||'';
+function render(){const r=route();main.innerHTML=r.z?zero(r.z):r.l?lesson(r):({start,drama,flash,videos,signs,sounds,numbers,review,deck,hanzi,hsk,talk,data})[r.a]();
+  deco();bar();const tab=r.l||r.z||['drama','videos','sounds','numbers','signs'].includes(r.a)?'start':r.a==='review'||r.a==='flash'?'deck':r.a,nd=due().length;$('footer').hidden=r.a!=='data';$('#due').textContent=nd||'';
   document.querySelectorAll('#nav .n').forEach(a=>{const on=a.hash==='#'+tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(r.s==='write'||r.a==='hanzi')pad();if(r.a==='start')cod();if(r.a==='deck')deckList()}
-function go(){const h=location.hash;if(h!==cur){if(EX||FC){EX=FC=null;$('#ex').hidden=true;$('#app').inert=false;document.body.style.overflow=''}rec?.stop();synth?.cancel();cur=h;V={};scrollTo(0,0)}render()}
+function go(){const h=location.hash;if(h!==cur){stopPl();if(EX||FC){EX=FC=null;$('#ex').hidden=true;$('#app').inert=false;document.body.style.overflow=''}rec?.stop();synth?.cancel();cur=h;V={};scrollTo(0,0)}render()}
 const redo=()=>{const y=scrollY;render();scrollTo(0,y)};
 const micOn=(on)=>{const m=$('#miclab');if(m)m.textContent=on?'กำลังฟัง กดเพื่อหยุด':'กดแล้วพูด'};
 const A={
  reload(){location.reload()},nokey(){gkey.set('');location.reload()},
+ dplay(r,v,b){if(b.dataset.on)return stopPl();const e=epi(),all=e.l.map((_,i)=>i);wake();playLines(e,all,{shadow:V.st===3,follow:V.st>1})},
+ dslow(){stopPl();V.slow=!V.slow;redo()},dst(r,v){stopPl();V.st=+v;render();$('.steps').scrollIntoView({block:'start'})},
+ dans(r,v){const[k,j]=v.split(',');V['a'+k]=+j;const on=$('#dplay')?.dataset.on;redo();if(on){const b=$('#dplay');b.dataset.on='1';b.innerHTML='<span>หยุด</span>'}},
+ dline(r,v){playLines(epi(),[+v],{one:1})},dth(){V.th=!V.th;redo()},dt1(r,v){V.t1=V.t1===+v?null:+v;redo()},
+ dmode(r,v){stopPl();V.md=v;V.ri=0;V.rh=false;v==='role'?rstep():redo()},rhint(){V.rh=!V.rh;redo()},rnext(){stopPl();V.ri++;V.rh=false;rstep()},ragain(){V.ri=0;rstep()},
+ dfin(){mark(route().b,'learn');redo()},dkeep(){const e=epi();e.l.forEach((_,i)=>addCard(e.id+'/'+i));save();redo();toast('เก็บแล้ว จะเริ่มให้ทบทวนพรุ่งนี้')},
  fset(r,v){const[k,x]=v.split(',');OPT.fc={...fopt(),[k]:k==='n'?+x:x};optSave();redo()},
  fgo(){const o=fopt(),k=shuf(fkeys(o.set));openFc(o.n?k.slice(0,o.n):k,o.side)},
  fx(){FC=null;synth?.cancel();$('#ex').hidden=true;$('#app').inert=false;document.body.style.overflow='';render()},
@@ -2361,7 +2521,7 @@ const F={
  shop(){const v=$('#shopin').value.trim();if(!v||C.sw)return;keep();mkShop(v)}
 };
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s){woke=true;say(s.dataset.say,s.dataset.slow);if(s.dataset.i){const x=SIGN[s.dataset.i];$('#said').innerHTML=`<b lang="zh">${x[0]}</b> ${x[1]} · ${x[2]}`}return}
-  const b=e.target.closest('[data-a]');if(b&&['scene','live','livemic','cmic'].includes(b.dataset.a))wake();if(b)A[b.dataset.a](route(),b.dataset.v,b)});
+  const b=e.target.closest('[data-a]');if(b?.tagName==='A')e.preventDefault();if(b&&['scene','live','livemic','cmic'].includes(b.dataset.a))wake();if(b)A[b.dataset.a](route(),b.dataset.v,b)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('g[data-say]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('keydown',e=>{if(FC){if(e.key==='Escape')A.fx();else if(FC.i<FC.ks.length){if(e.key==='ArrowRight')answer(true);else if(e.key==='ArrowLeft')answer(false);else if(e.key===' '&&!e.target.closest?.('button')){e.preventDefault();flip()}}return}if(!EX)return;if(e.key==='Escape')return closeEx();const q=EX.qs[EX.i];if(!q)return;if(/^[1-4]$/.test(e.key)&&q.o&&q.r==null&&q.o[e.key-1]){q.s=e.key-1;drawEx()}else if(e.key==='Enter'&&!e.target.closest?.('button')){e.preventDefault();$('#exgo').click()}});
 document.addEventListener('change',e=>{if(e.target.id==='fles'&&e.target.value){OPT.fc={...fopt(),set:e.target.value};optSave();redo()}});
@@ -2380,13 +2540,13 @@ const kb=o=>{const n=new Blob([JSON.stringify(o)]).size;return n<1024?n+' ไบ
 const cards=id=>Object.keys(S.srs).filter(k=>k.startsWith(id+'/'));
 function mgr(){const row=(id,n,sub)=>`<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span><b style="color:var(--ink)">${n}</b><br>${sub}</span><button data-del="${id}" style="flex:none">ลบ</button></div>`;
   const zn=ZERO.filter(z=>S.done[z.id]).length,ls=LESSONS.filter(l=>S.done[l.id]||cards(l.id).length),my=S.mine.filter(m=>!m.del).length;
-  $('#mgrbox').innerHTML=`<p>ใช้พื้นที่ทั้งหมด ${kb(S)} การลบมีผลกับเบราว์เซอร์นี้ ถ้าเผื่อเปลี่ยนใจให้กดสำรองก่อน</p>`+(zn?row('zero','หมวดเริ่มจากศูนย์',`จบแล้ว ${zn} จาก ${ZERO.length} บท`):'')+ls.map(l=>row(l.id,l.n,`จบแล้ว ${Object.keys(S.done[l.id]||{}).length} จาก 5 ทักษะ · ในคลังทบทวน ${cards(l.id).length} รายการ`)).join('')+(my?row('my','ประโยคสินค้าจาก AI',my+' ประโยค'):'')+(zn||ls.length||my?`<div style="padding-top:14px;border-top:1px solid var(--line)"><button data-del="all" style="color:var(--red);border-color:var(--red)">ลบความคืบหน้าทั้งหมด</button></div>`:'<p>ยังไม่มีข้อมูลการเรียน</p>')}
+  $('#mgrbox').innerHTML=`<p>ใช้พื้นที่ทั้งหมด ${kb(S)} การลบมีผลกับเบราว์เซอร์นี้ ถ้าเผื่อเปลี่ยนใจให้กดสำรองก่อน</p>`+(zn?row('zero','หมวดเริ่มจากศูนย์',`จบแล้ว ${zn} จาก ${ZERO.length} บท`):'')+(DRAMA.some(e=>S.done[e.id]||cards(e.id).length)?row('drama','ละครเสียง',`จบแล้ว ${DRAMA.filter(e=>S.done[e.id]).length} จาก ${DRAMA.length} ตอน`):'')+ls.map(l=>row(l.id,l.n,`จบแล้ว ${Object.keys(S.done[l.id]||{}).length} จาก 5 ทักษะ · ในคลังทบทวน ${cards(l.id).length} รายการ`)).join('')+(my?row('my','ประโยคสินค้าจาก AI',my+' ประโยค'):'')+(zn||ls.length||my||DRAMA.some(e=>S.done[e.id]||cards(e.id).length)?`<div style="padding-top:14px;border-top:1px solid var(--line)"><button data-del="all" style="color:var(--red);border-color:var(--red)">ลบความคืบหน้าทั้งหมด</button></div>`:'<p>ยังไม่มีข้อมูลการเรียน</p>')}
 let armT;const unarm=()=>{clearTimeout(armT);document.querySelectorAll('[data-arm]').forEach(b=>{b.textContent=b.dataset.arm;delete b.dataset.arm})};
 addEventListener('hashchange',()=>{if($('#mgr').open)mgr()});
 $('#mgr').addEventListener('toggle',e=>{if(e.target.open)mgr()});
 $('#mgrbox').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
   if(!b.dataset.arm){unarm();b.dataset.arm=b.textContent;b.textContent=id==='all'?'กดอีกครั้งเพื่อลบทั้งหมด':'กดอีกครั้งเพื่อลบ';armT=setTimeout(unarm,5000);return}
-  clearTimeout(armT);if(id==='all'){S.done={};S.srs={};S.mine=[];S.shop='';S.wr={};S.log={};delete S.day;C.shop=undefined}else if(id==='zero')ZERO.forEach(z=>{delete S.done[z.id];cards(z.id).forEach(k=>delete S.srs[k])});else{delete S.done[id];cards(id).forEach(k=>delete S.srs[k]);if(id==='my')S.mine=[]}
+  clearTimeout(armT);if(id==='all'){S.done={};S.srs={};S.mine=[];S.shop='';S.wr={};S.log={};delete S.day;C.shop=undefined}else if(id==='zero'||id==='drama')(id==='zero'?ZERO:DRAMA).forEach(z=>{delete S.done[z.id];cards(z.id).forEach(k=>delete S.srs[k])});else{delete S.done[id];cards(id).forEach(k=>delete S.srs[k]);if(id==='my')S.mine=[]}
   save();V={};const y=scrollY;render();mgr();scrollTo(0,y);toast(id==='all'?'ลบความคืบหน้าทั้งหมดแล้ว':'ลบแล้ว')});
 OFF.show();
 const boot=d=>{if(d?.V&&d.cur===location.hash){V=d.V;cur=d.cur}if(d?.C)C=d.C;go()};
